@@ -336,3 +336,27 @@ export const inspirationSources = mysqlTable(
 
 export type InspirationSource = typeof inspirationSources.$inferSelect;
 export type InsertInspirationSource = typeof inspirationSources.$inferInsert;
+
+
+/**
+ * Trip Shares table - stores shared trip links
+ */
+export const tripShares = mysqlTable(
+  "trip_shares",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    tripId: int("tripId").notNull(),
+    shareCode: varchar("shareCode", { length: 50 }).notNull().unique(),
+    createdBy: int("createdBy").notNull(),
+    allowEdit: boolean("allowEdit").default(false).notNull(),
+    expiresAt: timestamp("expiresAt"),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+  },
+  (table) => ({
+    shareCodeIdx: index("trip_shares_shareCode_idx").on(table.shareCode),
+    tripIdIdx: index("trip_shares_tripId_idx").on(table.tripId),
+  })
+);
+
+export type TripShare = typeof tripShares.$inferSelect;
+export type InsertTripShare = typeof tripShares.$inferInsert;

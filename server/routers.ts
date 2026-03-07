@@ -1,7 +1,13 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
+import { publicProcedure, router } from "./_core/trpc";
+import { placesRouter } from "./routers/places";
+import { routingRouter } from "./routers/routing";
+import { aiRecommendationsRouter } from "./routers/ai-recommendations";
+import { expenseSplittingRouter } from "./routers/expense-splitting";
+import { sharingRouter } from "./routers/sharing";
+import { protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
 import * as db from "./db";
 import { TRPCError } from "@trpc/server";
@@ -374,7 +380,19 @@ export const appRouter = router({
           style: input.style,
         });
       }),
-  }),
+   }),
+
+  // ============ ROUTING & OPTIMIZATION ============
+  routing: routingRouter,
+
+  // ============ AI RECOMMENDATIONS ============
+  aiRecommendations: aiRecommendationsRouter,
+
+  // ============ EXPENSE SPLITTING ============
+  expenseSplitting: expenseSplittingRouter,
+
+  // ============ SHARING ============
+  sharing: sharingRouter,
 });
 
 export type AppRouter = typeof appRouter;

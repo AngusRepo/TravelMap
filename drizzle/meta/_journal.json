@@ -15,6 +15,13 @@
       "when": 1772903436798,
       "tag": "0001_magenta_vision",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1772927018884,
+      "tag": "0002_cloudy_celestials",
+      "breakpoints": true
     }
   ]
 }
