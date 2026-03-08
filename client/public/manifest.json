@@ -1,0 +1,94 @@
+{
+  "name": "SmartTravelMap - AI 智慧旅遊規劃平台",
+  "short_name": "SmartTravelMap",
+  "description": "使用 AI 智慧規劃您的完美旅程。地圖、推薦、協作、預算追蹤一站式解決。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#2563eb",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-540x720.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "/screenshot-1280x720.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "categories": ["travel", "lifestyle", "productivity"],
+  "shortcuts": [
+    {
+      "name": "建立新行程",
+      "short_name": "新行程",
+      "description": "快速建立新的旅遊行程",
+      "url": "/dashboard?action=new-trip",
+      "icons": [
+        {
+          "src": "/icon-shortcut-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "探索靈感",
+      "short_name": "靈感",
+      "description": "探索全球旅遊靈感與景點推薦",
+      "url": "/inspiration",
+      "icons": [
+        {
+          "src": "/icon-shortcut-inspiration-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "media",
+          "accept": ["image/*", "video/*"]
+        }
+      ]
+    }
+  }
+}

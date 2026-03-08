@@ -1,0 +1,382 @@
+/**
+ * 響應式設計 (RWD) 樣式
+ * 支援各種設備尺寸：手機、平板、桌面
+ */
+
+/* ============ 移動優先設計 ============ */
+
+/* 超小螢幕 (< 480px) */
+@media (max-width: 479px) {
+  :root {
+    --font-size-base: 14px;
+    --spacing-unit: 4px;
+    --container-padding: 12px;
+  }
+
+  body {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  /* 隱藏桌面專用元素 */
+  .desktop-only {
+    display: none !important;
+  }
+
+  /* 調整按鈕大小便於觸摸 */
+  button,
+  a[role='button'] {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 16px;
+  }
+
+  /* 調整表單元素 */
+  input,
+  select,
+  textarea {
+    font-size: 16px; /* 防止 iOS 自動縮放 */
+    min-height: 44px;
+    padding: 12px;
+  }
+
+  /* 響應式圖片 */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* 隱藏側邊欄，顯示漢堡菜單 */
+  .sidebar {
+    display: none;
+  }
+
+  .hamburger-menu {
+    display: block;
+  }
+}
+
+/* 小螢幕 (480px - 768px) */
+@media (min-width: 480px) and (max-width: 767px) {
+  :root {
+    --font-size-base: 15px;
+    --spacing-unit: 6px;
+    --container-padding: 16px;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  /* 隱藏桌面專用元素 */
+  .desktop-only {
+    display: none !important;
+  }
+
+  /* 調整按鈕 */
+  button,
+  a[role='button'] {
+    min-height: 40px;
+    padding: 10px 16px;
+  }
+
+  /* 調整表單 */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 40px;
+    padding: 10px;
+  }
+
+  /* 隱藏側邊欄 */
+  .sidebar {
+    display: none;
+  }
+
+  .hamburger-menu {
+    display: block;
+  }
+
+  /* 網格調整 */
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 平板 (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --font-size-base: 16px;
+    --spacing-unit: 8px;
+    --container-padding: 20px;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .container {
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  /* 隱藏移動專用元素 */
+  .mobile-only {
+    display: none !important;
+  }
+
+  /* 顯示側邊欄 */
+  .sidebar {
+    display: block;
+    width: 250px;
+  }
+
+  .hamburger-menu {
+    display: none;
+  }
+
+  /* 調整按鈕 */
+  button,
+  a[role='button'] {
+    min-height: 36px;
+    padding: 8px 16px;
+  }
+
+  /* 網格調整 */
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 桌面 (> 1024px) */
+@media (min-width: 1024px) {
+  :root {
+    --font-size-base: 16px;
+    --spacing-unit: 8px;
+    --container-padding: 24px;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .container {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* 隱藏移動專用元素 */
+  .mobile-only {
+    display: none !important;
+  }
+
+  /* 顯示側邊欄 */
+  .sidebar {
+    display: block;
+    width: 280px;
+  }
+
+  .hamburger-menu {
+    display: none;
+  }
+
+  /* 調整按鈕 */
+  button,
+  a[role='button'] {
+    min-height: 36px;
+    padding: 8px 16px;
+  }
+
+  /* 網格調整 */
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============ 觸摸設備優化 ============ */
+@media (hover: none) and (pointer: coarse) {
+  /* 觸摸設備上移除 hover 效果 */
+  button:hover,
+  a:hover {
+    background-color: inherit;
+  }
+
+  /* 增加觸摸目標大小 */
+  a,
+  button,
+  input[type='checkbox'],
+  input[type='radio'] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* 移除 active 狀態延遲 */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ============ 橫屏模式 ============ */
+@media (orientation: landscape) {
+  /* 減少垂直間距 */
+  .container {
+    padding: 12px;
+  }
+
+  /* 調整高度 */
+  .sidebar {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+
+  /* 調整地圖高度 */
+  .map-container {
+    height: calc(100vh - 60px);
+  }
+}
+
+/* ============ 高解析度螢幕 ============ */
+@media (-webkit-min-device-pixel-ratio: 2),
+  (min-resolution: 192dpi) {
+  /* 使用更高解析度的圖片 */
+  .icon {
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  /* 調整邊框 */
+  border {
+    border-width: 0.5px;
+  }
+}
+
+/* ============ 暗色模式 ============ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --border-color: #404040;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  input,
+  select,
+  textarea {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+}
+
+/* ============ 減少動畫 ============ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============ 高對比度模式 ============ */
+@media (prefers-contrast: more) {
+  * {
+    border-width: 2px;
+  }
+
+  button,
+  a {
+    text-decoration: underline;
+  }
+}
+
+/* ============ 列印樣式 ============ */
+@media print {
+  /* 隱藏不需列印的元素 */
+  .no-print,
+  .hamburger-menu,
+  .sidebar {
+    display: none !important;
+  }
+
+  /* 調整頁面邊距 */
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 保持文字顏色 */
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* 調整連結 */
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  /* 分頁符 */
+  .page-break {
+    page-break-after: always;
+  }
+}
+
+/* ============ 無障礙設計 ============ */
+
+/* 焦點樣式 */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* 跳過連結 */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #2563eb;
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* 隱藏但可訪問 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
