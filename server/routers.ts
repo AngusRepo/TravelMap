@@ -1,7 +1,7 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { publicProcedure, router, protectedProcedure } from "./_core/trpc";
 import { placesRouter } from "./routers/places";
 import { routingRouter } from "./routers/routing";
 import { aiRecommendationsRouter } from "./routers/ai-recommendations";
@@ -10,7 +10,7 @@ import { sharingRouter } from "./routers/sharing";
 import { collaborationRouter } from "./routers/collaboration";
 import { travelJournalRouter } from "./routers/travel-journal";
 import { photosRouter } from "./routers/photos";
-import { protectedProcedure } from "./_core/trpc";
+import { weatherPlanBRouter } from "./routers/weather-planb";
 import { z } from "zod";
 import * as db from "./db";
 import { TRPCError } from "@trpc/server";
@@ -405,6 +405,8 @@ export const appRouter = router({
 
   // ============ PHOTOS ============
   photos: photosRouter,
+  // ============ WEATHER & PLAN B ============
+  weatherPlanB: weatherPlanBRouter,
 });
 
 export type AppRouter = typeof appRouter;
