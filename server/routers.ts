@@ -8,6 +8,8 @@ import { aiRecommendationsRouter } from "./routers/ai-recommendations";
 import { expenseSplittingRouter } from "./routers/expense-splitting";
 import { sharingRouter } from "./routers/sharing";
 import { collaborationRouter } from "./routers/collaboration";
+import { travelJournalRouter } from "./routers/travel-journal";
+import { photosRouter } from "./routers/photos";
 import { protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
 import * as db from "./db";
@@ -397,6 +399,12 @@ export const appRouter = router({
 
   // ============ COLLABORATION ============
   collaboration: collaborationRouter,
+
+  // ============ TRAVEL JOURNAL ============
+  travelJournal: travelJournalRouter,
+
+  // ============ PHOTOS ============
+  photos: photosRouter,
 });
 
 export type AppRouter = typeof appRouter;
