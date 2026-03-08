@@ -1,10 +1,13 @@
+import React, { useState } from "react";
 import { useRoute } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin, Calendar, DollarSign, Users, Plus } from "lucide-react";
+import { MapPin, Calendar, DollarSign, Users, Plus, Share2 } from "lucide-react";
 import { Link } from "wouter";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import MapWithPlaces from "@/components/MapWithPlaces";
+import PlaceSearch from "@/components/PlaceSearch";
 
 export default function TripDetail() {
   const [match, params] = useRoute("/trip/:tripId");
@@ -78,11 +81,8 @@ export default function TripDetail() {
                 <CardDescription>查看所有景點在地圖上的位置</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                    <p className="text-gray-600">地圖功能即將推出</p>
-                  </div>
+                <div className="w-full h-96 rounded-lg overflow-hidden">
+                  <MapWithPlaces places={[]} />
                 </div>
               </CardContent>
             </Card>

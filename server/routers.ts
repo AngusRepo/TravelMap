@@ -7,6 +7,7 @@ import { routingRouter } from "./routers/routing";
 import { aiRecommendationsRouter } from "./routers/ai-recommendations";
 import { expenseSplittingRouter } from "./routers/expense-splitting";
 import { sharingRouter } from "./routers/sharing";
+import { collaborationRouter } from "./routers/collaboration";
 import { protectedProcedure } from "./_core/trpc";
 import { z } from "zod";
 import * as db from "./db";
@@ -393,6 +394,9 @@ export const appRouter = router({
 
   // ============ SHARING ============
   sharing: sharingRouter,
+
+  // ============ COLLABORATION ============
+  collaboration: collaborationRouter,
 });
 
 export type AppRouter = typeof appRouter;
